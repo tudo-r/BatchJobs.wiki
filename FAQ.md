@@ -21,7 +21,7 @@ Depending on what goes on in your R profile files, you might want to change thos
 
 ## There seems to be a bug in the cluster functions implementation for my system?
 We try to test on all systems available to us, but sometimes there are subtle differences in the outputs of OS commands, etc. 
-Define a very simple test like batchMap(reg, identity, 1) and set the debug option to TRUE as described in the [Configuration] section. 
+Define a very simple test like `batchMap(reg, identity, 1)` and set the debug option to `TRUE` as described in the [Configuration]() section. 
 Now have a look at the output in R and inspect the job file which was generated from your brew template (in the "jobs" subdirectory of your registry directory if debug mode was turned on). 
 Please mails us this information, so we fix the bug, possibly with your interpretation of the error. 
 If you want to, you could also have a look the [source code](../blob/master/skel/R) of the respective cluster functions, they are all named "clusterFunctions{System}.R" and some helper functions are placed in [clusterFunctionsHelpers.R](../blob/master/skel/R/clusterFunctionsHelpers.R). 
