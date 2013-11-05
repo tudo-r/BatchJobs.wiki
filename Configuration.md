@@ -24,7 +24,7 @@ mail.from = "<my@sender.adress.com>"
 mail.to = "<my@recipient.adress.com>"
 mail.control = list(smtpServer="my.mail.server.com")
 ```
-The variable `cluster.functions` determines your batch system. Please see [ClusterFunctions] and [SSHCluster] for possible implementations and detailed information on how to set them up.
+The variable `cluster.functions` determines your batch system. Please see [[ClusterFunctions]] and [[SSHCluster]] for possible implementations and detailed information on how to set them up.
 
 `mail.start`, `mail.done` and `mail.error` concern the sending of status mails when jobs start, successfully terminate or terminate due to an exception. 
 They can be set to:
@@ -35,7 +35,7 @@ They can be set to:
  * 'first+last' = mail for first and last job
 `mail.to` and `mail.from` are the sender and recipient addresses for status mails. The sender address does not necessarily have to exist. Enclose them in <> brackets as in the above example.
 
-`mail.control` is a control structure for [sendmailR](http://cran.r-project.org/web/packages/sendmailR/index.html). 
+`mail.control` is a control structure for [sendmailR](http://cran.r-project.org/web/packages/sendmailR/). 
 Please consult your local system administrator to find a suitable local mail exchange which will handle all mail delivery.
 
 
