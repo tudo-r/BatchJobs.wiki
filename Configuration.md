@@ -33,39 +33,37 @@ They can be set to:
  * 'first' = mail for first job
  * 'last' = mail for last job
  * 'first+last' = mail for first and last job
-
 `mail.to` and `mail.from` are the sender and recipient addresses for status mails. The sender address does not necessarily have to exist. Enclose them in <> brackets as in the above example.
 
 `mail.control` is a control structure for [sendmailR](http://cran.r-project.org/web/packages/sendmailR/index.html). 
 Please consult your local system administrator to find a suitable local mail exchange which will handle all mail delivery.
 
+
 ## Explicitly loading configurations
 
 You may load a specific configuration file using the `loadConfig` function. It raises an error if the configuration file does not exist.
+
 
 ## Resource Allocation
 
 Which, if any, resources must be specified for allocation is highly dependent on the cluster functions you use and the local setup of your cluster. 
 Please consult your local administrator to see which resources you must request. Having said that, the `default.resources` variable can be used to define default resource limits used for all jobs.
 A possible configuration entry might look like the following:
-
 ```r
 default.resources = list(queue="my_queue", walltime=3600)
 ```
-
 Additional resource specifications that you provide during job submission will overwrite these default values. 
 We encourage you to use conservative values as the defaults. 
 This avoids mishaps where you waste computational resources because of a broken, long running job.
 
 Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user jobs limit.
 
+
 ## Debugging
 If you encounter problems on your batch system and you suspect this is due to a bug in how the package operates with the OS batch commands, you can set 
-
 ```r
 debug = TRUE
 ```
-
 in your configuration file and run a simple test. 
 This will display all generated OS commands in R and their resulting output. 
 Provide us with this output so we can fix the bug.
@@ -73,8 +71,8 @@ Provide us with this output so we can fix the bug.
 If your jobs fail and you only get a warning instead of an error from the code, you can set `raise.warnings` in your configuration file to `TRUE` which will make sure that all warnings raised by code during job execution are treated as an error. 
 Technically this is equivalent to `options(warn = 2)` on the slave. 
 
-## Optimizing Performance
 
+## Optimizing Performance
 If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
 In that case, you may wish to set `staged.queries` to `TRUE`. 
 This will stage all queries on the slaves to the file system for later execution by one of the head nodes. 
@@ -88,7 +86,6 @@ On the upside, there will be no contention for a write lock on the database by t
 ## Inspecting the current configuration
 After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `showConf` function. 
 Here is the output after a fresh installation of BatchJobs with no configuration file:
-
 ```
 > showConf()
 BatchJobs configuration:
