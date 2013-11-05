@@ -1,19 +1,21 @@
-# How to use BatchJobs on LIDO
-* Get a LIDO account for yourself. Look [here](http://www.itmc.tu-dortmund.de/de/dienste/hochleistungsrechnen/lido.html) and [here](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Faq#How_do_I_get_.2F_extend_a_user_account.3F)
-* Send a mail to Sebastian Krey to get included into our lido-users mailing list. Sometimes Bernd and Michel post relevant infos here. If you have questions, MAIL TO THIS LIST and not to Bernd or individually.
-  
-* Understand how software and modules work on LIDO. [Here](http://lidong.itmc.tu-dortmund.de/ldw/software.html) is the list of installed stuff. Most useful software must be loaded via module commands.
+## How to use BatchJobs on LIDO
+
+* Get a LIDO account for yourself. Look [here](http://www.itmc.tu-dortmund.de/de/dienste/hochleistungsrechnen/lido.html) and 
+  [here](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Faq#How_do_I_get_.2F_extend_a_user_account.3F)
+* Send a mail to Sebastian Krey to get included into our lido-users mailing list. Sometimes Bernd and Michel post relevant infos here. 
+  If you have questions, MAIL TO THIS LIST and not to Bernd or individually.
+* Understand how software and modules work on LIDO. [Here](http://lidong.itmc.tu-dortmund.de/ldw/software.html) is the list of installed stuff. 
+  Most useful software must be loaded via module commands.
     
-    * *module avail* lists all available modules for the user.
-    * *module list* lists all currently activated modules for the user.
-    * *module add modul1 [modul2 ...]* activates modul modul1.
-    * *module remove modul1 [modul2 ...]* removes modul modul1.
-    * *module purge* removes all activated modules.
-    * To be able to work with the queuing system you have to load the torque and maui modules via *module add torque maui*
+    * `module avail` lists all available modules for the user.
+    * `module list` lists all currently activated modules for the user.
+    * `module add modul1 [modul2 ...]` activates modul modul1.
+    * `module remove modul1 [modul2 ...]` removes modul modul1.
+    * `module purge` removes all activated modules.
+    * To be able to work with the queuing system you have to load the torque and maui modules via `module add torque maui`
 
   On the slaves, modules are loaded via lido.tmpl (see below) automatically, so you don't need to do this.
-  I have these lines in my .bashrc. You probably want to have those as well. 
-
+  I have these lines in my `.bashrc`. You probably want to have those as well. 
 ```bash
 case "`hostname`" in 
   lidong[12])
@@ -36,7 +38,7 @@ esac
 * Log into Lido head *lidong1.itmc.tu-dortmund.de* per SSH.
 * Install BatchJobs and BatchExperiments from CRAN.
 
-* Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](    http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
+* Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
 
 * Read and understand the documentation header of /home/bischl/lido.tmpl, to understand what job resources are available and how they work: `less /home/bischl/lido.tmpl`
 
@@ -63,20 +65,20 @@ default.resources = list(
 
 debug = FALSE
 ```
-If you want to use event emails, the sender address does not matter and does not need to exist. But your receiver address must be valid of course. I think you need a @statistik mail address. Or figure out which SMTP server to use. 
+  If you want to use event emails, the sender address does not matter and does not need to exist. But your receiver address must be valid of course. I think you need a @statistik mail address. Or figure out which SMTP server to use. 
 
-You should probably upgrade the R version in the default resources when LIDO installs new R versions and it should probably correspond to the R version you use on the master node. 
+  You should probably upgrade the R version in the default resources when LIDO installs new R versions and it should probably correspond to the R version you use on the master node. 
 
 * DO NOT change the first line in the config template above and DO NOT COPY the `lido.tmpl` to your local home dir or create your own. It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting nice updates from Bernd.
      
 * Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors. If everything works, set debug back to `FALSE`.
  
 * On the bash console, this stuff is useful:
-      * *qstat* will display all jobs
-      * *qstat -u $USER* will display your jobs (or define myjobs in .bashrc)
-      * *kill-all-jobs* will kill ALL of your jobs. It is a python script by Bernd in ~bischl/bin. 
-      * *show-queues* displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in ~bischl/bin. 
-      * *show-active-users* displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in ~bischl/bin. 
+      * `qstat` will display all jobs
+      * `qstat -u $USER` will display your jobs (or define myjobs in .bashrc)
+      * `kill-all-jobs` will kill ALL of your jobs. It is a python script by Bernd in ~bischl/bin. 
+      * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in ~bischl/bin. 
+      * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `~bischl/bin`. 
       * You can use the scripts in Bernd's bin folder by adding this line to your .bashrc: `PATH=$PATH:/home/bischl/bin`
  
 * R packages must be installed and managed by yourself.
@@ -86,7 +88,8 @@ You should probably upgrade the R version in the default resources when LIDO ins
 
 * Read the additional [documentation](http://www.statistik.tu-dortmund.de/rechnerdoku/tutorial/Computecluster.html) provided by Sebastian.
 
-* Send a mail to Sebastian Krey to get included into our lido-users mailing list and get access to the cluster. Sometimes Bernd and Michel post relevant infos here. If you have questions, MAIL TO THIS LIST and not to Bernd individually.
+* Send a mail to Sebastian Krey to get included into our lido-users mailing list and get access to the cluster. Sometimes Bernd and Michel post relevant infos here. 
+  If you have questions, MAIL TO THIS LIST and not to Bernd individually.
   
 * Log into *shell.statistik.tu-dortmund.de* per SSH.
   
@@ -117,14 +120,16 @@ default.resources = list(
 debug = FALSE
 ```
 
-If you want to use event emails, the sender address does not matter and does not need to exist. But your receiver address must be valid of course. You need a @statistik or Unimail of TU Dortmund mail address. Alternatively figure out which SMTP server and login data to use for a different mail provider.
+If you want to use event emails, the sender address does not matter and does not need to exist. But your receiver address must be valid of course. You need a @statistik or Unimail address. Alternatively figure out which SMTP server and login data to use for a different mail provider.
 
-* DO NOT change the first line in the config template above and DO NOT COPY the dortmund_fk_statistik.tmpl to your local home dir or create your own. It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting updates from Sebastian.
+* DO NOT change the first line in the config template above and DO NOT COPY the `dortmund_fk_statistik.tmpl` to your local home dir or create your own. 
+  It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting updates from Sebastian.
      
-* Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors. If everything works, set debug back to `FALSE`.
+* Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors. 
+  If everything works, set debug back to `FALSE`.
  
 * On the bash console, this stuff is useful:
-    * *squeue* will display all jobs
-    * *squeue -u $USER* will display your jobs 
-    * *kill_all_jobs* will kill ALL of your jobs (except for the interactive ones)
+    * `squeue` will display all jobs
+    * `squeue -u $USER` will display your jobs 
+    * `kill_all_jobs` will kill ALL of your jobs (except for the interactive ones)
  
