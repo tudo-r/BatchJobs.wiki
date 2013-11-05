@@ -12,7 +12,7 @@ Do all your nodes share a common file system?
 Can you log into all of them without typing in passwords? 
 Are all necessary environment variables defined so one can run R in non-interactive shells?
 Run [debugSSH](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/debugSSH.html).
-If you are a Linux Guru (tm) look at [linux-helper](skel/inst/bin/linux-helper).
+If you are a Linux Guru (tm) look at [linux-helper](../blob/master/skel/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
 Also note that the constructor [makeSSHWorker](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeSSHWorker.html) used for
 [makeClusterFunctionsSSH](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsSSH.html makeClusterFunctionsSSH)
