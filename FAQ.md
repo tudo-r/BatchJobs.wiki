@@ -1,7 +1,7 @@
 ## Multicore mode does not work?
 We have worked very hard that it does, which was far from trivial.
 Run [debugMulticore](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/debugMulticore.html).
-If you are a Linux Guru (tm) look at [linux-helper](skel/inst/bin/linux-helper).
+If you are a Linux Guru (tm) look at [linux-helper](../blob/master/skel/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
 Also note that the constructor [makeClusterFunctionsMulticore](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsMulticore.html makeClusterFunctionsMulticore) allows the definition of the command-line options that Rscript / R CMD BATCH are called with. 
 Depending on what goes on in your R profile files, you might want to change those. 
