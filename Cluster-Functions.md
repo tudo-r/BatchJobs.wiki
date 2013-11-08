@@ -1,5 +1,3 @@
-# Cluster functions 
-
 Cluster functions are the interface to your specific batch system. 
 They are not hard coded into the package, therefore you can customize them to suite your needs. 
 
@@ -34,5 +32,5 @@ We implemented cluster functions for different batch systems that run on your sy
 
 
 You can define a backend for your own cluster using `makeClusterFunctions`. 
-For details see the [help page](http://tudo-r.github.io/BatchJobs/makeClusterFunctions.html) and the [[FAQ]].
+For details see the constructor's [help page](http://tudo-r.github.io/BatchJobs/makeClusterFunctions.html) and the [[FAQ]].
 If you have implemented cluster functions for a batch system yet unsupported, please contact us. 
