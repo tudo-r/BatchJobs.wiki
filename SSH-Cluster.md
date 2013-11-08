@@ -142,18 +142,20 @@ You could then simply do
 getSSHWorkersInfo(c("tukey", "rao"))
 ```
 
->> Calling function on: tukey,rao.
->> Node: tukey
->> R version 2.15.2 (2012-10-26)
->> Platform: x86_64-unknown-linux-gnu (64-bit)
->> R Home: /opt/R/R-2.15.2/lib64/R
->> First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
->>
->> Node: rao
->> R version 2.15.2 (2012-10-26)
->> Platform: x86_64-unknown-linux-gnu (64-bit)
->> R Home: /opt/R/R-2.15.2/lib64/R
->> First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
+<pre>
+Calling function on: tukey,rao.
+Node: tukey
+R version 2.15.2 (2012-10-26)
+Platform: x86_64-unknown-linux-gnu (64-bit)
+R Home: /opt/R/R-2.15.2/lib64/R
+First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
+
+Node: rao
+R version 2.15.2 (2012-10-26)
+Platform: x86_64-unknown-linux-gnu (64-bit)
+R Home: /opt/R/R-2.15.2/lib64/R
+First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
+</pre>
 
 and have a look at R versions, installation paths and lib paths.
 
@@ -186,12 +188,12 @@ Also only do this if you are sure that on the node the package will be installed
 
 If you would like to figure out how many computational resources are currently available on your SSH cluster, simply call `showClusterStatus` and have a look at the resulting table:
 
-```
+<pre>
          ncpus load n.rprocs n.rprocs.50 n.jobs
 kendall      6 3.00        8           3      0
 rao          6 3.03        8           3      0
 tukey        6 9.00        7           5      0
-```
+</pre>
 
 This displays the number of cpus, running R processes, running R processes with more than 50% load and - if you pass a registry to `showClusterState(reg)` - the number of running jobs of this registry for each node.
 
@@ -213,16 +215,16 @@ If you find yourself using this facility for day to day system administration ta
 
 There are only two minor issues specific to SSH clusters that should be mentioned
 
-  1. If at some point your cluster is completely occupied, the jobs submission procedure will go to sleep.
-     You will sometimes see something like this in the status bar: `Status: 1, zzz=10.0s msg=Workers busy: LLJ'.
-     This just gives you a small hint, WHY your machines are occupied.
-     Their is a single character for each node (in the same order as you specified them in the config), and the meaning of the characters is:
+1. If at some point your cluster is completely occupied, the jobs submission procedure will go to sleep.
+   You will sometimes see something like this in the status bar: `Status: 1, zzz=10.0s msg=Workers busy: LLJ'.
+   This just gives you a small hint, WHY your machines are occupied.
+   Their is a single character for each node (in the same order as you specified them in the config), and the meaning of the characters is:
 
     * L: Load too high, more than `max.load`.
     * J: `max.jobs` from the registry already running.
     * R: Too many expensive R processes running (across all users on that node).
     * r: Too many R processes (> 3 x `ncpus`).
 
- 2. If you have many jobs that you cannot schedule all at once, it can be nice to combine this waiting mechanism with a terminal multiplexer such as [screen](http://www.gnu.org/software/screen/) or [tmux](http://tmux.sourceforge.net/).
+2. If you have many jobs that you cannot schedule all at once, it can be nice to combine this waiting mechanism with a terminal multiplexer such as [screen](http://www.gnu.org/software/screen/) or [tmux](http://tmux.sourceforge.net/).
     Open up R inside a multiplexed session, submit the jobs (maybe configuring the waiting-mechanism so it retries to submit extremely often) and detach.
     Jobs will now be continuously submitted to the workers once they become available for a long time.
