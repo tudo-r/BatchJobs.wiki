@@ -219,12 +219,10 @@ There are only two minor issues specific to SSH clusters that should be mentione
    You will sometimes see something like this in the status bar: `Status: 1, zzz=10.0s msg=Workers busy: LLJ'.
    This just gives you a small hint, WHY your machines are occupied.
    Their is a single character for each node (in the same order as you specified them in the config), and the meaning of the characters is:
-
     * L: Load too high, more than `max.load`.
     * J: `max.jobs` from the registry already running.
     * R: Too many expensive R processes running (across all users on that node).
     * r: Too many R processes (> 3 x `ncpus`).
-
 2. If you have many jobs that you cannot schedule all at once, it can be nice to combine this waiting mechanism with a terminal multiplexer such as [screen](http://www.gnu.org/software/screen/) or [tmux](http://tmux.sourceforge.net/).
     Open up R inside a multiplexed session, submit the jobs (maybe configuring the waiting-mechanism so it retries to submit extremely often) and detach.
     Jobs will now be continuously submitted to the workers once they become available for a long time.
