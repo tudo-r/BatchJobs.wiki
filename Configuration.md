@@ -11,7 +11,7 @@ Editing it would potentially allow a system administrator to setup a basic globa
 
 If more than one configuration file is found, all are used but settings in the more specific file (3 is more specific than 2 which in turn is more specific than 1) overwrite those made in a less specific configuration file.
 
-The default settings are meant for interactive usage (using [makeClusterFunctionsInteractive](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsInteractive.html makeClusterFunctionsInteractive) and do not send any status emails. 
+The default settings are meant for interactive usage (using [makeClusterFunctionsInteractive](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsInteractive.html)) and do not send any status emails. 
 This should allow you to try out BatchJobs locally without any prior configuration or setup.
 While the configuration file is a standard R file and can potentially contain any valid R code we encourage you to only set the mandatory configuration variables. 
 The configuration file(s) may include the following configuration variables (you are allowed to leave options out and then fall back to the respective default):
