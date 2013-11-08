@@ -41,7 +41,7 @@ cluster.functions = makeClusterFunctionsSSH(
 )
 ```
 
-If you do not configure _rhome_, like we did in the first example, the R installation which is on your `PATH` is used.
+If you do not configure `rhome`, like we did in the first example, the R installation which is on your `PATH` is used.
 
 In some cases you might also want to control how R is invoked on the
 nodes when jobs are run. The default flags are
@@ -141,20 +141,19 @@ You could then simply do
 ```r
 getSSHWorkersInfo(c("tukey", "rao"))
 ```
-```
-Calling function on: tukey,rao.
-Node: tukey
-R version 2.15.2 (2012-10-26)
-Platform: x86_64-unknown-linux-gnu (64-bit)
-R Home: /opt/R/R-2.15.2/lib64/R
-First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
 
-Node: rao
-R version 2.15.2 (2012-10-26)
-Platform: x86_64-unknown-linux-gnu (64-bit)
-R Home: /opt/R/R-2.15.2/lib64/R
-First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
-```
+>> Calling function on: tukey,rao.
+>> Node: tukey
+>> R version 2.15.2 (2012-10-26)
+>> Platform: x86_64-unknown-linux-gnu (64-bit)
+>> R Home: /opt/R/R-2.15.2/lib64/R
+>> First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
+>>
+>> Node: rao
+>> R version 2.15.2 (2012-10-26)
+>> Platform: x86_64-unknown-linux-gnu (64-bit)
+>> R Home: /opt/R/R-2.15.2/lib64/R
+>> First lib path: /home/bischl/R/x86_64-unknown-linux-gnu-library/2.15
 
 and have a look at R versions, installation paths and lib paths.
 
