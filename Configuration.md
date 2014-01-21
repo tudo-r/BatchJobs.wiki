@@ -1,9 +1,10 @@
 ## Basic configuration
 
 The package BatchJobs tries to find a configuration at three different possible locations:
-* The package installation directory,
-* your user's home directory, or
-* the working directory of your current R session.
+
+1. The package installation directory,
+2.  your user's home directory, or
+3.  the working directory of your current R session.
 
 For 2 and 3 the file must be called `.BatchJobs.R`. 
 The config file deployed with the package (1) is called  `BatchJobs_global_config.R` and resides in the `etc` subfolder of your package installation directory. 
