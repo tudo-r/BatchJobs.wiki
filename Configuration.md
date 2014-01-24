@@ -85,10 +85,10 @@ The only disadvantage is that you will experience a small delay on the head node
 On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
 
 ## Inspecting the current configuration
-After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `showConf` function. 
+After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `getConfig` function. 
 Here is the output after a fresh installation of BatchJobs with no configuration file:
 ```
-> showConf()
+> getConfig()
 BatchJobs configuration:
   cluster functions: Interactive
   mail.from: 
