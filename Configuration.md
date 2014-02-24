@@ -59,6 +59,18 @@ This avoids mishaps where you waste computational resources because of a broken,
 
 Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user jobs limit.
 
+## Troubleshooting and Performance
+If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
+In that case, you may wish to set `staged.queries` to `TRUE`. 
+This will stage all queries on the slaves to the file system for later execution by one of the head nodes. 
+If set, slaves *never* writes to the database. 
+Instead they write out all update queries to local files. 
+The next time the master queries the database for status information he will automatically read the staged queries from the shared file system and execute them. 
+In this way the database is always in an synchronized state at least from your (the user's) perspective. 
+The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time. 
+On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
+
+Version 1.3 of the package will include the option `fs.timeout` which triggers the package to wait for created files up to `fs.timeout` seconds before throwing an exception. If you experience disappearing jobs or get a lot  "file not found" errors, please try to set this option to at least 10 seconds. This feature is per default disabled (`fs.timeout == NA`).
 
 ## Debugging
 If you encounter problems on your batch system and you suspect this is due to a bug in how the package operates with the OS batch commands, you can set 
@@ -72,17 +84,6 @@ Provide us with this output so we can fix the bug.
 If your jobs fail and you only get a warning instead of an error from the code, you can set `raise.warnings` in your configuration file to `TRUE` which will make sure that all warnings raised by code during job execution are treated as an error. 
 Technically this is equivalent to `options(warn = 2)` on the slave. 
 
-
-## Optimizing Performance
-If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
-In that case, you may wish to set `staged.queries` to `TRUE`. 
-This will stage all queries on the slaves to the file system for later execution by one of the head nodes. 
-If set, slaves *never* writes to the database. 
-Instead they write out all update queries to local files. 
-The next time the master queries the database for status information he will automatically read the staged queries from the shared file system and execute them. 
-In this way the database is always in an synchronized state at least from your (the user's) perspective. 
-The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time. 
-On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
 
 ## Inspecting the current configuration
 After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `getConfig` function. 
