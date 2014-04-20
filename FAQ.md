@@ -1,9 +1,9 @@
 ## Multicore mode does not work?
 We have worked very hard that it does, which was far from trivial.
-Run [debugMulticore](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/debugMulticore.html).
-If you are a Linux Guru (tm) look at [linux-helper](../blob/master/skel/inst/bin/linux-helper).
+Run [debugMulticore](http://tudo-r.github.io/BatchJobs/man/debugMulticore.html).
+If you are a Linux Guru (tm) look at [linux-helper](../blob/master/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
-Also note that the constructor [makeClusterFunctionsMulticore](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsMulticore.html makeClusterFunctionsMulticore) allows the definition of the command-line options that Rscript / R CMD BATCH are called with. 
+Also note that the constructor [makeClusterFunctionsMulticore](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctionsMulticore.html) allows the definition of the command-line options that Rscript / R CMD BATCH are called with. 
 Depending on what goes on in your R profile files, you might want to change those. 
 
 ## SSH mode does not work?
@@ -11,11 +11,11 @@ We have worked very hard that it does, which was far from trivial.
 Do all your nodes share a common file system? 
 Can you log into all of them without typing in passwords? 
 Are all necessary environment variables defined so one can run R in non-interactive shells?
-Run [debugSSH](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/debugSSH.html).
-If you are a Linux Guru (tm) look at [linux-helper](../blob/master/skel/inst/bin/linux-helper).
+Run [debugSSH](http://tudo-r.github.io/BatchJobs/man/debugSSH.html).
+If you are a Linux Guru (tm) look at [linux-helper](../blob/master/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
-Also note that the constructor [makeSSHWorker](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeSSHWorker.html) used for
-[makeClusterFunctionsSSH](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctionsSSH.html makeClusterFunctionsSSH)
+Also note that the constructor [makeSSHWorker](http://tudo-r.github.io/BatchJobs/man/makeSSHWorker.html) used for
+[makeClusterFunctionsSSH](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctionsSSH.html)
 allows the definition of the command-line options that Rscript / R CMD BATCH are called with. 
 Depending on what goes on in your R profile files, you might want to change those. 
 
@@ -23,7 +23,7 @@ Depending on what goes on in your R profile files, you might want to change thos
 We try to test on all systems available to us, but sometimes there are subtle differences in the outputs of OS commands, etc. 
 Now have a look at the output in R and inspect the job file which was generated from your brew template (in the "jobs" subdirectory of your registry directory if debug mode was turned on). 
 Please mails us this information, so we fix the bug, possibly with your interpretation of the error. 
-If you want to, you could also have a look the [source code](../blob/master/skel/R) of the respective cluster functions, they are all named "clusterFunctions{System}.R" and some helper functions are placed in [clusterFunctionsHelpers.R](../blob/master/skel/R/clusterFunctionsHelpers.R). 
+If you want to, you could also have a look the [source code](../blob/master/R) of the respective cluster functions, they are all named "clusterFunctions{System}.R" and some helper functions are placed in [clusterFunctionsHelpers.R](../blob/master/R/clusterFunctionsHelpers.R). 
 The code is not very lengthy and should be simple to understand. 
 Define a very simple test like `batchMap(reg, identity, 1)` and set the debug option to `TRUE` as described in the [Configuration](configuration) section. 
 
@@ -45,11 +45,11 @@ In principle this will certainly be possible, how long it takes will depend upon
 
 ## My batch system is not supported. Can I integrate it myself?
 Yes, the package has been written with this option in mind. 
-Start by reading the interface definition at [makeClusterFunctionSSH](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctions.html).
+Start by reading the interface definition at [makeClusterFunctionSSH](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctions.html).
 Then read the source code of the already implemented back-ends to get you started, all filenames begin with "clusterFunctions". 
-Here is an example for [Torque](../blob/master/skel/R/clusterFunctionsTorque.R).
-Useful helper functions are documented and exported, they are provided [here](../blob/master/skel/R/clusterFunctionsHelpers.R).
-Now use the [constructor](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/makeClusterFunctions.html) to implement your code. 
+Here is an example for [Torque](../blob/master/R/clusterFunctionsTorque.R).
+Useful helper functions are documented and exported, they are provided [here](../blob/master/R/clusterFunctionsHelpers.R).
+Now use the [constructor](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctions.html) to implement your code. 
 You could put it into a separate R file, source this in your config file and then call your own constructor like this:
 ```r
 cluster.functions = makeClusterFunctionsMyCustomSystem('my_template.tmpl') 
@@ -59,13 +59,13 @@ If you have any questions we will certainly support you as good as we can and al
 
 
 ## Can I query the job resources from submit on the slave?
-Yes. In your job code simply call [getResources](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/getResources.html).
+Yes. In your job code simply call [getResources](http://tudo-r.github.io/BatchJobs/man/getResources.html).
 This will return the default resources, overwritten by the resources you specified during submit. 
 This is helpful if you are using multiple cores in one job (e.g. MPI) or you would like to know the walltime to exit gracefully when it runs out. 
 
 ## Can I query the job resources from submits later on the master?
 Yes. All resources are stored on disk and connected to their jobs in the DB.
-Simply call [getJobResources](http://www.statistik.tu-dortmund.de/~bischl/rdocs/BatchJobs/html/getJobResources.html) with the ids of the desired jobs. 
+Simply call [getJobResources](http://tudo-r.github.io/BatchJobs/man/getJobResources.html) with the ids of the desired jobs. 
  
 ## What about package updates? Will they break my experiments?
 No. New releases will be backward compatible.
@@ -73,3 +73,8 @@ No. New releases will be backward compatible.
 ## Are the results reproducible?
 BatchJobs and BatchExperiments set and store seeds for each possible stochastic computational part. 
 So yes, your results will be reproducible.
+
+## The progress bar is annoying. It also clutters reports that I generate with, e.g., knitr or sweave.
+The progress bar did output to stdout in BBmisc versions < 1.5. From 1.6 on, it outputs to stderr by default, which should resolve the problem. Nevertheless, it was always possible to turn it off by using an option. Now the stream can also be selected. Please see [makeProgressBar](http://berndbischl.github.io/BBmisc/man/makeProgressBar.html).
+
+
