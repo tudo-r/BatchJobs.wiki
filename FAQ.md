@@ -51,7 +51,7 @@ Here is an example for [Torque](../blob/master/R/clusterFunctionsTorque.R).
 Useful helper functions are documented and exported, they are provided [here](../blob/master/R/clusterFunctionsHelpers.R).
 Now use the [constructor](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctions.html) to implement your code.
 You could put it into a separate R file, source this in your config file and then call your own constructor like this:
-```r
+```{splus}
 cluster.functions = makeClusterFunctionsMyCustomSystem('my_template.tmpl')
 ```
 It is very likely that you should write a brew template for your implementation as well, see the question directly above.
@@ -82,6 +82,6 @@ Now the stream can also be selected.
 Please see [makeProgressBar](http://berndbischl.github.io/BBmisc/man/makeProgressBar.html).
 Additionally, setting the option `BatchJobs.verbose` to `FALSE` will suppress many messages.
 Summed up, you want to put a chunk with following content at the start of your report:
-```{r}
+```{splus}
 options(BatchJobs.verbose = FALSE, BBmisc.ProgressBar.style = "off")
 ```

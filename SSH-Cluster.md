@@ -14,7 +14,7 @@ As configuring the package works a bit differently in this case and you might wo
 Assume you have three nodes named _tukey_, _rao_ and _kendall_ each having 6 cpu cores.
 In your configuration file you would now set up your cluster functions as follows:
 
-```r
+```{splus}
 cluster.functions = makeClusterFunctionsSSH(
   makeSSHWorker(nodename="tukey"),
   makeSSHWorker(nodename="rao"),
@@ -33,7 +33,7 @@ But let's look at a few more details.
 Let's make it a bit more complicated and assume that on _tukey_ and _rao_ R is installed under "/opt/R/R-current" but on _kendall_ R is installed under "/usr/local/R/".
 To cope with such an installation you would use the `rhome` argument of `makeSSHWorker`:
 
-```r
+```{splus}
 cluster.functions = makeClusterFunctionsSSH(
   makeSSHWorker(nodename="tukey", rhome="/opt/R/R-current"),
   makeSSHWorker(nodename="rao", rhome="/opt/R/R-current")
@@ -58,7 +58,7 @@ If you want to change this, use the `r.options` argument of `makeSSHWorker`.
 These are auto-detected via _/proc/cpuinfo_.
 But this takes a little bit of time each time the configuration is sourced (e.g., at package start up), so you might want to set this manually, because you usually know the number of cores in advance:
 
-```r
+```{splus}
   makeSSHWorker(nodename="tukey", ncpus=6)
 ```
 
@@ -98,7 +98,7 @@ Here are the resource management options in detail that you can set individually
 Let's assume that _kendall_ should not be used extensively because
 somebody else wants to use the machine at the same time:
 
-```r
+```{splus}
 makeSSHWorker(nodename="kendall", ncpus=6, max.load=4, max.jobs=2)
 ```
 
@@ -138,7 +138,7 @@ We have created a couple of convenience functions in BatchJobs to make routine t
 Maybe you are unsure how R is actually set up on some nodes and want to check that.
 You could then simply do
 
-```r
+```{splus}
 getSSHWorkersInfo(c("tukey", "rao"))
 ```
 
@@ -166,7 +166,7 @@ The function will display a warning if the first lib path on the worker is not w
 Installing packages is equally simple for the whole cluster or a
 subset of machines:
 
-```r
+```{splus}
 installPackagesOnSSHWorkers(nodenames=c("tukey", "rao"), pkgs="BBmisc")
 ```
 
@@ -176,7 +176,7 @@ You will see the console output of the package installation on your console on t
 You could also install the packages in parallel by doing
 
 
-```r
+```{splus}
 installPackagesOnSSHWorkers(nodenames=c("tukey", "rao"), pkgs="BBmisc", consecutive=FALSE)
 ```
 
@@ -200,7 +200,7 @@ This displays the number of cpus, running R processes, running R processes with 
 ## Executing arbitrary code on the workers
 
 Can also be done.
-```r
+```{splus}
 callFunctionOnSSHWorkers(c("tukey", "rao"), fun=sessionInfo, simplify=FALSE)
 ```
 
