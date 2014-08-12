@@ -79,7 +79,7 @@ The progress bar did output to stdout in BBmisc versions < 1.5.
 From 1.6 on, it outputs to stderr by default, which should resolve the problem.
 Nevertheless, it was always possible to turn it off by using an option.
 Now the stream can also be selected.
-Please see [makeProgressBar](http://berndbischl.github.io/BBmisc/man/makeProgressBar.html).
+Please see [makeProgressBar](http://www.rdocumentation.org/packages/BBmisc/functions/makeProgressBar.html).
 Additionally, setting the option `BatchJobs.verbose` to `FALSE` will suppress many messages.
 Summed up, you want to put a chunk with following content at the start of your report:
 ```{splus}
