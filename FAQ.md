@@ -1,9 +1,9 @@
 ## Multicore mode does not work?
 We have worked very hard that it does, which was far from trivial.
-Run [debugMulticore](http://tudo-r.github.io/BatchJobs/man/debugMulticore.html).
+Run [debugMulticore](http://www.rdocumentation.org/packages/BatchJobs/functions/debugMulticore.html).
 If you are a Linux Guru (tm) look at [linux-helper](../blob/master/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
-Also note that the constructor [makeClusterFunctionsMulticore](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctionsMulticore.html) allows the definition of the command-line options that Rscript / R CMD BATCH are called with.
+Also note that the constructor [makeClusterFunctionsMulticore](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctionsMulticore.html) allows the definition of the command-line options that Rscript / R CMD BATCH are called with.
 Depending on what goes on in your R profile files, you might want to change those.
 
 ## SSH mode does not work?
@@ -11,11 +11,11 @@ We have worked very hard that it does, which was far from trivial.
 Do all your nodes share a common file system?
 Can you log into all of them without typing in passwords?
 Are all necessary environment variables defined so one can run R in non-interactive shells?
-Run [debugSSH](http://tudo-r.github.io/BatchJobs/man/debugSSH.html).
+Run [debugSSH](http://www.rdocumentation.org/packages/BatchJobs/functions/debugSSH.html).
 If you are a Linux Guru (tm) look at [linux-helper](../blob/master/inst/bin/linux-helper).
 Mail us the debug output (and a possible explanation).
-Also note that the constructor [makeSSHWorker](http://tudo-r.github.io/BatchJobs/man/makeSSHWorker.html) used for
-[makeClusterFunctionsSSH](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctionsSSH.html)
+Also note that the constructor [makeSSHWorker](http://www.rdocumentation.org/packages/BatchJobs/functions/makeSSHWorker.html) used for
+[makeClusterFunctionsSSH](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctionsSSH.html)
 allows the definition of the command-line options that Rscript / R CMD BATCH are called with.
 Depending on what goes on in your R profile files, you might want to change those.
 
@@ -45,11 +45,11 @@ In principle this will certainly be possible, how long it takes will depend upon
 
 ## My batch system is not supported. Can I integrate it myself?
 Yes, the package has been written with this option in mind.
-Start by reading the interface definition at [makeClusterFunctionSSH](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctions.html).
+Start by reading the interface definition at [makeClusterFunctionSSH](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctions.html).
 Then read the source code of the already implemented back-ends to get you started, all filenames begin with "clusterFunctions".
 Here is an example for [Torque](../blob/master/R/clusterFunctionsTorque.R).
 Useful helper functions are documented and exported, they are provided [here](../blob/master/R/clusterFunctionsHelpers.R).
-Now use the [constructor](http://tudo-r.github.io/BatchJobs/man/makeClusterFunctions.html) to implement your code.
+Now use the [constructor](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctions.html) to implement your code.
 You could put it into a separate R file, source this in your config file and then call your own constructor like this:
 ```{splus}
 cluster.functions = makeClusterFunctionsMyCustomSystem('my_template.tmpl')
@@ -59,13 +59,13 @@ If you have any questions we will certainly support you as good as we can and al
 
 
 ## Can I query the job resources from submit on the slave?
-Yes. In your job code simply call [getResources](http://tudo-r.github.io/BatchJobs/man/getResources.html).
+Yes. In your job code simply call [getResources](http://www.rdocumentation.org/packages/BatchJobs/functions/getResources.html).
 This will return the default resources, overwritten by the resources you specified during submit.
 This is helpful if you are using multiple cores in one job (e.g. MPI) or you would like to know the walltime to exit gracefully when it runs out.
 
 ## Can I query the job resources from submits later on the master?
 Yes. All resources are stored on disk and connected to their jobs in the DB.
-Simply call [getJobResources](http://tudo-r.github.io/BatchJobs/man/getJobResources.html) with the ids of the desired jobs.
+Simply call [getJobResources](http://www.rdocumentation.org/packages/BatchJobs/functions/getJobResources.html) with the ids of the desired jobs.
 
 ## What about package updates? Will they break my experiments?
 No. New releases will be backward compatible.
