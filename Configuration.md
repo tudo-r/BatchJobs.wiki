@@ -25,7 +25,7 @@ mail.from = "<my@sender.adress.com>"
 mail.to = "<my@recipient.adress.com>"
 mail.control = list(smtpServer="my.mail.server.com")
 ```
-The variable `cluster.functions` determines your batch system. Please see [[ClusterFunctions]] and [[SSHCluster]] for possible implementations and detailed information on how to set them up.
+The variable `cluster.functions` determines your batch system. Please see [[Cluster-Functions]] and [[SSH-Cluster]] for possible implementations and detailed information on how to set them up.
 
 `mail.start`, `mail.done` and `mail.error` concern the sending of status mails when jobs start, successfully terminate or terminate due to an exception.
 They can be set to:
