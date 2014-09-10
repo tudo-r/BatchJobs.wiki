@@ -56,7 +56,8 @@ Additional resource specifications that you provide during job submission will o
 We encourage you to use conservative values as the defaults.
 This avoids mishaps where you waste computational resources because of a broken, long running job.
 
-Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user jobs limit.
+Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user job limit.
+This way [submitJobs](http://www.rdocumentation.org/packages/BatchJobs/functions/submitJobs.html) holds job submission if more than `max.concurrent.jobs` jobs are on the system until enough jobs are finished.
 
 ## Inspecting the current configuration
 After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the [getConfig](http://www.rdocumentation.org/packages/BatchJobs/functions/getConfig.html) function.
