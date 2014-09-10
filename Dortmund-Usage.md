@@ -37,11 +37,8 @@ esac
 
 * Log into Lido head *lidong1.itmc.tu-dortmund.de* per SSH.
 * Install BatchJobs and BatchExperiments from CRAN.
-
 * Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
-
 * Read and understand the documentation header of /home/bischl/lido.tmpl, to understand what job resources are available and how they work: `less /home/bischl/lido.tmpl`
-
 * Read the [configuration documentation](Configuration). Then create a valid config file in your home directory, so at `~/.BatchJobs.R`. Here is a template:
 
 ```{splus}
@@ -63,6 +60,7 @@ default.resources = list(
   parcpus = 1L
 )
 
+staged.queries = TRUE
 debug = FALSE
 ```
   If you want to use event emails, the sender address does not matter and does not need to exist. But your receiver address must be valid of course. I think you need a @statistik mail address. Or figure out which SMTP server to use.
@@ -70,9 +68,7 @@ debug = FALSE
   You should probably upgrade the R version in the default resources when LIDO installs new R versions and it should probably correspond to the R version you use on the master node.
 
 * DO NOT change the first line in the config template above and DO NOT COPY the `lido.tmpl` to your local home dir or create your own. It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting nice updates from Bernd.
-
 * Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors. If everything works, set debug back to `FALSE`.
-
 * On the bash console, this stuff is useful:
       * `qstat` will display all jobs
       * `qstat -u $USER` will display your jobs (or define myjobs in .bashrc)
@@ -80,23 +76,17 @@ debug = FALSE
       * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in ~bischl/bin.
       * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `~bischl/bin`.
       * You can use the scripts in Bernd's bin folder by adding this line to your .bashrc: `PATH=$PATH:/home/bischl/bin`
-
 * R packages must be installed and managed by yourself.
 
 
 # How to use BatchJobs with our SLURM cluster
 
 * Read the additional [documentation](http://www.statistik.tu-dortmund.de/rechnerdoku/tutorial/Computecluster.html) provided by Sebastian.
-
 * Send a mail to Sebastian Krey to get included into our lido-users mailing list and get access to the cluster. Sometimes Bernd and Michel post relevant infos here.
   If you have questions, MAIL TO THIS LIST and not to Bernd individually.
-
 * Log into *shell.statistik.tu-dortmund.de* per SSH.
-
 * Get an interactive job for a few hours by typing: `interactive`.
-
 * Read and understand the documentation header of *dortmund_fk_statistik.tmpl*, to understand what job resources are available and how they work: `less /opt/R/BatchJobs/dortmund_fk_statistik.tmpl`
-
 * Read the [configuration documentation](Configuration). Then create a valid config file in your home directory, so at `~/.BatchJobs.R`. Here is a template:
 
 ```{splus}
@@ -117,6 +107,7 @@ default.resources = list(
   ncpus = 1L
 )
 
+staged.queries = TRUE
 debug = FALSE
 ```
 
@@ -124,12 +115,9 @@ If you want to use event emails, the sender address does not matter and does not
 
 * DO NOT change the first line in the config template above and DO NOT COPY the `dortmund_fk_statistik.tmpl` to your local home dir or create your own.
   It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting updates from Sebastian.
-
 * Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors.
   If everything works, set debug back to `FALSE`.
-
 * On the bash console, this stuff is useful:
     * `squeue` will display all jobs
     * `squeue -u $USER` will display your jobs
     * `kill_all_jobs` will kill ALL of your jobs (except for the interactive ones)
-
