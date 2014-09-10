@@ -89,7 +89,7 @@ In that case, you may wish to set `staged.queries` to `TRUE`.
 This will stage all queries on the slaves to the file system for later execution by one of the head nodes.
 If set, slaves *never* writes to the database.
 Instead they write out all update queries to local files.
-The next time the master queries the database for status information he will automatically read the staged queries from the shared file system and execute them.
+The next time the master queries the database for status information it will automatically read the staged queries from the shared file system and execute them.
 In this way the database is always in an synchronized state at least from your (the user's) perspective.
 The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time.
 On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
