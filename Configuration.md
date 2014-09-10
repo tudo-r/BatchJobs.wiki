@@ -59,7 +59,7 @@ This avoids mishaps where you waste computational resources because of a broken,
 Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user jobs limit.
 
 ## Inspecting the current configuration
-After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `getConfig` function.
+After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the [getConfig](http://www.rdocumentation.org/packages/BatchJobs/functions/getConfig.html) function.
 Here is the output after a fresh installation of BatchJobs with no configuration file:
 ```
 > getConfig()
