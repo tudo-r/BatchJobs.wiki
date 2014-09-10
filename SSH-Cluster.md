@@ -20,6 +20,7 @@ cluster.functions = makeClusterFunctionsSSH(
   makeSSHWorker(nodename="rao"),
   makeSSHWorker(nodename="kendall")
 )
+staged.queries = TRUE
 ```
 
 Basically, that's all you have to do to get started if R is in your default `PATH`.
@@ -39,6 +40,7 @@ cluster.functions = makeClusterFunctionsSSH(
   makeSSHWorker(nodename="rao", rhome="/opt/R/R-current")
   makeSSHWorker(nodename="kendall", rhome="/usr/local/R"),
 )
+staged.queries = TRUE
 ```
 
 If you do not configure `rhome`, like we did in the first example, the R installation which is on your `PATH` is used.
