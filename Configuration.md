@@ -24,6 +24,7 @@ mail.error = "all"
 mail.from = "<my@sender.adress.com>"
 mail.to = "<my@recipient.adress.com>"
 mail.control = list(smtpServer="my.mail.server.com")
+staged.queries = FALSE
 ```
 The variable `cluster.functions` determines your batch system. Please see [[Cluster-Functions]] and [[SSH-Cluster]] for possible implementations and detailed information on how to set them up.
 
@@ -39,10 +40,8 @@ They can be set to:
 `mail.control` is a control structure for [sendmailR](http://cran.r-project.org/web/packages/sendmailR/).
 Please consult your local system administrator to find a suitable local mail exchange which will handle all mail delivery.
 
-
-## Explicitly loading configurations
-
-You may load a specific configuration file using the `loadConfig` function. It raises an error if the configuration file does not exist.
+The option `staged.queries` enables a mechanism where communication with the data base is restricted to the master process.
+If you are relying on a network file system (i.e. you are on a batch system or use the ad-hoc [[SSH-cluster]]) you should set this to `TRUE` to avoid file system locks.
 
 
 ## Resource Allocation
@@ -58,32 +57,6 @@ We encourage you to use conservative values as the defaults.
 This avoids mishaps where you waste computational resources because of a broken, long running job.
 
 Furthermore you can set the option `max.concurrent.jobs` if your scheduler is configured with a hard per-user jobs limit.
-
-## Troubleshooting and Performance
-If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
-In that case, you may wish to set `staged.queries` to `TRUE`.
-This will stage all queries on the slaves to the file system for later execution by one of the head nodes.
-If set, slaves *never* writes to the database.
-Instead they write out all update queries to local files.
-The next time the master queries the database for status information he will automatically read the staged queries from the shared file system and execute them.
-In this way the database is always in an synchronized state at least from your (the user's) perspective.
-The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time.
-On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
-
-Version 1.3 of the package will include the option `fs.timeout` which triggers the package to wait for created files up to `fs.timeout` seconds before throwing an exception. If you experience disappearing jobs or get a lot  "file not found" errors, please try to set this option to at least 10 seconds. This feature is per default disabled (`fs.timeout == NA`).
-
-## Debugging
-If you encounter problems on your batch system and you suspect this is due to a bug in how the package operates with the OS batch commands, you can set
-```{splus}
-debug = TRUE
-```
-in your configuration file and run a simple test.
-This will display all generated OS commands in R and their resulting output.
-Provide us with this output so we can fix the bug.
-
-If your jobs fail and you only get a warning instead of an error from the code, you can set `raise.warnings` in your configuration file to `TRUE` which will make sure that all warnings raised by code during job execution are treated as an error.
-Technically this is equivalent to `options(warn = 2)` on the slave.
-
 
 ## Inspecting the current configuration
 After you have loaded the BatchJobs package in R, you can inspect the current configuration by calling the `getConfig` function.
@@ -103,3 +76,36 @@ BatchJobs configuration:
   staged.queries: FALSE
   max.concurrent.jobs: Inf
 ```
+
+## Explicitly loading configurations
+
+You may load a specific configuration file using the [loadConfig](http://www.rdocumentation.org/packages/BatchJobs/functions/loadConfig.html) function. It raises an error if the configuration file does not exist.
+Furthermore you may find [setConfig](http://www.rdocumentation.org/packages/BatchJobs/functions/setConfig.html) useful.
+
+## Troubleshooting and Performance
+If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
+In that case, you may wish to set `staged.queries` to `TRUE`.
+This will stage all queries on the slaves to the file system for later execution by one of the head nodes.
+If set, slaves *never* writes to the database.
+Instead they write out all update queries to local files.
+The next time the master queries the database for status information he will automatically read the staged queries from the shared file system and execute them.
+In this way the database is always in an synchronized state at least from your (the user's) perspective.
+The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time.
+On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
+
+Version 1.3 of the package will include the option `fs.timeout` which makes the package wait for created files up to `fs.timeout` seconds before throwing an exception. 
+If you experience disappearing jobs or get a lot "file not found" errors, please try to set this option to at least 10 seconds. 
+Note that this feature is per default disabled (`fs.timeout == NA`).
+
+
+## Debugging
+If you encounter problems on your batch system and you suspect this is due to a bug in how the package operates with the OS batch commands, you can set
+```{splus}
+debug = TRUE
+```
+in your configuration file and run a simple test.
+This will display all generated OS commands in R and their resulting output.
+Provide us with this output so we can fix the bug.
+
+If your jobs fail and you only get a warning instead of an error from the code, you can set `raise.warnings` in your configuration file to `TRUE` which will make sure that all warnings raised by code during job execution are treated as an error.
+Technically this is equivalent to `options(warn = 2)` on the slave.
