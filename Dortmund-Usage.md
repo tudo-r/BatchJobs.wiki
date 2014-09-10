@@ -6,14 +6,12 @@
   If you have questions, MAIL TO THIS LIST and not to Bernd or individually.
 * Understand how software and modules work on LIDO. [Here](http://lidong.itmc.tu-dortmund.de/ldw/software.html) is the list of installed stuff.
   Most useful software must be loaded via module commands.
-
     * `module avail` lists all available modules for the user.
     * `module list` lists all currently activated modules for the user.
     * `module add modul1 [modul2 ...]` activates modul modul1.
     * `module remove modul1 [modul2 ...]` removes modul modul1.
     * `module purge` removes all activated modules.
     * To be able to work with the queuing system you have to load the torque and maui modules via `module add torque maui`
-
   On the slaves, modules are loaded via lido.tmpl (see below) automatically, so you don't need to do this.
   I have these lines in my `.bashrc`. You probably want to have those as well.
 ```bash
