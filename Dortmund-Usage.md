@@ -106,6 +106,7 @@ default.resources = list(
 )
 
 staged.queries = TRUE
+max.concurrent.jobs = 450
 debug = FALSE
 ```
 
