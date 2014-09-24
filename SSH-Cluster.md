@@ -5,6 +5,7 @@ As configuring the package works a bit differently in this case and you might wo
 
   * All machines must run Linux or a Unix like operating system. MacOS is fine, too.
   * You need a shared file system, e.g. a NFS mount.
+  * BatchJobs (including all dependencies) must be installed on all machines. The package version must be identical.
   * You must configure the machines so that passwordless SSH authentication works.
     Some documentation is provided in the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/SSH_Keys).
 
@@ -124,9 +125,10 @@ If no worker is currently available, the waiting mechanism of `submitJobs` is in
 If you run into problems on your system you have a couple of debugging
 options. Here are a few hints to get you started:
 
- * Run the function `debugSSH(nodename, ...)` for a node.
-   This will work even when you have not configured the package for this node in your configuration file.
-   The function will perform various tests on this node.
+ * Run the function `debugSSH(nodename, rhome, ...)` for a node.
+   The function will perform various tests on this node using the passed worker options.
+   Note that this function does not access nor use information specified in your configuration.
+   Once you've passed all tests performed you should transfer additional options to your configuration file.
    If you run into errors and cannot figure out yourself where the problem lies you should contact us.
  * With a valid config file for SSH mode, you can set the option `debug=TRUE` and the run a simple test, like submitting one trivial job.
    This will output all issued system commands and their results on your R console, so you (or we) can inspect them.
