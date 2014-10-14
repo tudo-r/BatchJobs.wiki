@@ -93,6 +93,7 @@ The next time the master queries the database for status information it will aut
 In this way the database is always in an synchronized state at least from your (the user's) perspective.
 The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time.
 On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
+If you are using BatchJobs locally (e.g. with `clusterFunctionsInteractive` or `clusterFunctionsMulticore`) it is usually safe to set `staged.queries` to `FALSE` to mitigate the overhead.
 
 Version 1.3 of the package includes the option `fs.timeout` which makes the package wait for created files up to `fs.timeout` seconds before throwing an exception. 
 If you experience disappearing jobs or get a lot "file not found" errors, please try to set this option to at least 10 seconds. 
