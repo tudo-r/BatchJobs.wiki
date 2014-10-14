@@ -24,7 +24,7 @@ mail.error = "all"
 mail.from = "<my@sender.adress.com>"
 mail.to = "<my@recipient.adress.com>"
 mail.control = list(smtpServer="my.mail.server.com")
-staged.queries = FALSE
+staged.queries = TRUE
 ```
 The variable `cluster.functions` determines your batch system. Please see [[Cluster-Functions]] and [[SSH-Cluster]] for possible implementations and detailed information on how to set them up.
 
@@ -41,7 +41,7 @@ They can be set to:
 Please consult your local system administrator to find a suitable local mail exchange which will handle all mail delivery.
 
 The option `staged.queries` enables a mechanism where communication with the data base is restricted to the master process.
-If you are relying on a network file system (i.e. you are on a batch system or use the ad-hoc [[SSH-cluster]]) you should set this to `TRUE` to avoid file system locks.
+If you are relying on a network file system (i.e. you are on a batch system or use the ad-hoc [[SSH-cluster]]) you should set this to `TRUE` to avoid file system locks. As of BatchJobs-1.5 this mechanism is enabled per default.
 
 
 ## Resource Allocation
@@ -74,7 +74,7 @@ BatchJobs configuration:
   default.resources:
   debug: FALSE
   raise.warnings: FALSE
-  staged.queries: FALSE
+  staged.queries: TRUE
   max.concurrent.jobs: Inf
 ```
 
@@ -85,16 +85,16 @@ Furthermore you may find [setConfig](http://www.rdocumentation.org/packages/Batc
 
 ## Troubleshooting and Performance
 If you run many short lived jobs or your cluster is very large, the database may become a bottleneck.
-In that case, you may wish to set `staged.queries` to `TRUE`.
+In that case, you may wish to set `staged.queries` to `TRUE` (enabled per default for BatchJobs >=1.5).
 This will stage all queries on the slaves to the file system for later execution by one of the head nodes.
-If set, slaves *never* writes to the database.
+If set, slaves *never* write to the database.
 Instead they write out all update queries to local files.
 The next time the master queries the database for status information it will automatically read the staged queries from the shared file system and execute them.
 In this way the database is always in an synchronized state at least from your (the user's) perspective.
 The only disadvantage is that you will experience a small delay on the head node when call a DB querying function for the first time after jobs have run for some longer time.
 On the upside, there will be no contention for a write lock on the database by the slaves, ensuring fast execution.
 
-Version 1.3 of the package will include the option `fs.timeout` which makes the package wait for created files up to `fs.timeout` seconds before throwing an exception. 
+Version 1.3 of the package includes the option `fs.timeout` which makes the package wait for created files up to `fs.timeout` seconds before throwing an exception. 
 If you experience disappearing jobs or get a lot "file not found" errors, please try to set this option to at least 10 seconds. 
 Note that this feature is per default disabled (`fs.timeout == NA`).
 
