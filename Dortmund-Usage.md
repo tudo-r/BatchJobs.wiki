@@ -77,10 +77,12 @@ debug = FALSE
 * R packages must be installed and managed by yourself.
 
 If you ever need to update the Rmpi package, you should do this:
-* Download new targz from CRAN with wget
-* module add <openmpi module>. Look up the module name in lido.tmpl.
-* R CMD INSTALL Rmpi_0.6-5.tar.gz --configure-args=--with-mpi=/sysdata/shared/sfw/openmpi/gcc4.8.x/64/1.6.4
-* Of course you need to adjust the names / paths in the last command
+```
+ wget http://cran.r-project.org/src/contrib/Rmpi_0.6-5.tar.gz
+ module add openmpi/ge/gcc4.8.x/64/1.6.4
+ R CMD INSTALL Rmpi_0.6-5.tar.gz --configure-args=--with-mpi=/sysdata/shared/sfw/openmpi/gcc4.8.x/64/1.6.4
+```
+Of course you need to adjust the names / paths in the last command. Look up the mpi module name in lido.tmpl.
 
 
 # How to use BatchJobs with our SLURM cluster
