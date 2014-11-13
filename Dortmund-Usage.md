@@ -76,6 +76,12 @@ debug = FALSE
       * You can use the scripts in Bernd's bin folder by adding this line to your .bashrc: `PATH=$PATH:/home/bischl/bin`
 * R packages must be installed and managed by yourself.
 
+If you ever need to update the Rmpi package, you should do this:
+* Download new targz from CRAN with wget
+* module add <openmpi module>. Look up the module name in lido.tmpl.
+* R CMD INSTALL Rmpi_0.6-5.tar.gz --configure-args=--with-mpi=/sysdata/shared/sfw/openmpi/gcc4.8.x/64/1.6.4
+* Of course you need to adjust the names / paths in the last command
+
 
 # How to use BatchJobs with our SLURM cluster
 
