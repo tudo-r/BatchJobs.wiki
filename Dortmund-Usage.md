@@ -70,9 +70,9 @@ debug = FALSE
 * On the bash console, this stuff is useful:
       * `qstat` will display all jobs
       * `qstat -u $USER` will display your jobs (or define myjobs in .bashrc)
-      * `kill-all-jobs` will kill ALL of your jobs. It is a python script by Bernd in ~bischl/bin.
-      * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in ~bischl/bin.
-      * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `~bischl/bin`.
+      * `kill-all-jobs` will kill ALL of your jobs. It is a python script by Bernd in `/home/bischl/bin`.
+      * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in `/home/bischl/bin`.
+      * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `/home/bischl/bin`.
       * You can use the scripts in Bernd's bin folder by adding this line to your .bashrc: `PATH=$PATH:/home/bischl/bin`
 * R packages must be installed and managed by yourself.
 
