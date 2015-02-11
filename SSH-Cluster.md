@@ -3,8 +3,8 @@ As configuring the package works a bit differently in this case and you might wo
 
 # Requirements
 
-  * All machines must run Linux or a Unix like operating system. MacOS is fine, too.
-  * You need a shared file system, e.g. a NFS mount.
+  * All machines must run Linux or a Unix-like operating system. Mac OS is fine, too.
+  * All machines (head _and_ compute nodes) need a _shared file system_, e.g. a NFS mount.
   * BatchJobs (including all dependencies) must be installed on all machines. The package version must be identical.
   * You must configure the machines so that passwordless SSH authentication works.
     Some documentation is provided in the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/SSH_Keys).
@@ -12,7 +12,7 @@ As configuring the package works a bit differently in this case and you might wo
 
 # Configuration
 
-Assume you have three nodes named _tukey_, _rao_ and _kendall_ each having 6 cpu cores.
+Assume you have three compute nodes named _tukey_, _rao_ and _kendall_ each having 6 cpu cores.
 In your configuration file you would now set up your cluster functions as follows:
 
 ```{splus}
