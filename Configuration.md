@@ -99,6 +99,12 @@ Version 1.3 of the package includes the option `fs.timeout` which makes the pack
 If you experience disappearing jobs or get a lot "file not found" errors, please try to set this option to at least 10 seconds. 
 Note that this feature is per default disabled (`fs.timeout == NA`).
 
+With the current development version you can send custom pragmas to the SQLite database via the configuration option `db.options`. If you frequently encounter database locks, you can try setting
+```r
+db.options = list(pragmas = c("busy_timeout=5000", "journal_mode=WAL"))
+````
+in your configuration. Note that the first pragma will become a default soon.
+
 
 ## Debugging
 If you encounter problems on your batch system and you suspect this is due to a bug in how the package operates with the OS batch commands, you can set
