@@ -1,3 +1,7 @@
+## Is BatchJobs and it's Registry mechanism written such that all "compute" nodes need to be on the same shared file system? 
+
+Yes. But we dislike that fact and would like to allow more at some point, which would require non-trivial work. Also note that Bernd has worked with BatchJobs on Microsoft Azure, where this was not given. He used sshfs as a simple workaround and was surprised how well it worked.
+
 ## Multicore mode does not work?
 We have worked very hard that it does, which was far from trivial.
 Run [debugMulticore](http://www.rdocumentation.org/packages/BatchJobs/functions/debugMulticore.html).
