@@ -35,6 +35,7 @@ They can be set to:
  * 'first' = mail for first job
  * 'last' = mail for last job
  * 'first+last' = mail for first and last job
+
 `mail.to` and `mail.from` are the sender and recipient addresses for status mails. The sender address does not necessarily have to exist. Enclose them in <> brackets as in the above example.
 
 `mail.control` is a control structure for [sendmailR](http://cran.r-project.org/web/packages/sendmailR/).
