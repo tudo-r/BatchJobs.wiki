@@ -36,11 +36,11 @@ esac
 * Log into Lido head *lidong1.itmc.tu-dortmund.de* per SSH.
 * Install BatchJobs and BatchExperiments from CRAN.
 * Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
-* Read and understand the documentation header of /home/bischl/lido.tmpl, to understand what job resources are available and how they work: `less /home/bischl/lido.tmpl`
+* Read and understand the documentation header of /home/groups/stattmpl/lido.tmpl, to understand what job resources are available and how they work: `less /home/groups/stattmpl/lido.tmpl`
 * Read the [configuration documentation](Configuration). Then create a valid config file in your home directory, so at `~/.BatchJobs.R`. Here is a template:
 
 ```{splus}
-cluster.functions = makeClusterFunctionsTorque("/home/bischl/lido.tmpl")
+cluster.functions = makeClusterFunctionsTorque("/home/groups/stattmpl/lido.tmpl")
 mail.start = "first+last"
 mail.done = "first+last"
 mail.error = "all"
@@ -49,7 +49,7 @@ mail.to = "<me@statistik.tu-dortmund.de>"
 mail.control = list(smtpServer="mail.statistik.tu-dortmund.de")
 
 default.resources = list(
-  R = "R-3.0.1-gcc-4.8.1",
+  R = "R-3.2.2-gcc-4.8.5-base",
   modules = "",
   walltime = 3600L,
   memory = 2048L,
@@ -70,10 +70,10 @@ debug = FALSE
 * On the bash console, this stuff is useful:
       * `qstat` will display all jobs
       * `qstat -u $USER` will display your jobs (or define myjobs in .bashrc)
-      * `kill-all-jobs` will kill ALL of your jobs. It is a python script by Bernd in `/home/bischl/bin`.
-      * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in `/home/bischl/bin`.
-      * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `/home/bischl/bin`.
-      * You can use the scripts in Bernd's bin folder by adding this line to your .bashrc: `PATH=$PATH:/home/bischl/bin`
+      * `kill_all_jobs` will kill ALL of your jobs. It is a bash script by Sebastian Krey in `/home/groups/stattmpl/bin`.
+      * `show-queues` displays a nice, alternative status overview of the queues and your jobs. It is not perfect but mainly gets the job done. It is a python script by Bernd in `/home/groups/stattmpl/bin`.
+      * `show-active-users` displays a nice, alternative status overview of what users currently do. It is not perfect but mainly gets the job done. It is an R/shell script by Bernd in `/home/groups/stattmpl/bin`.
+      * You can use the scripts in the bin directory of the group 'stattmpl' (statistic templates) by adding this line to your .bashrc: `PATH=$PATH:/home/groups/stattmpl/bin`
 * R packages must be installed and managed by yourself.
 
 If you ever need to update the Rmpi package, you should do this:
