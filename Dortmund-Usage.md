@@ -24,8 +24,8 @@ case "`hostname`" in
 
     module add binutils
     module add gotoblas/shared/64/1.26
-    module add gcc/4.8.1
-    module add R/3.0.1-gcc48-base
+    module add gcc/4.8.5
+    module add R/3.2.2-gcc48-base
 
     alias myjobs='qstat -u $USER'
     TERM="xterm-256color"
