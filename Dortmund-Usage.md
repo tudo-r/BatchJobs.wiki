@@ -12,7 +12,7 @@
     * `module remove modul1 [modul2 ...]` removes modul modul1.
     * `module purge` removes all activated modules.
     * To be able to work with the queuing system you have to load the torque and maui modules via `module add torque maui`
-  On the slaves, modules are loaded via lido.tmpl (see below) automatically, so you don't need to do this.
+  On the slaves, modules are loaded via `batchjobs_lido.tmpl` (see below) automatically, so you don't need to do this.
   I have these lines in my `.bashrc`. You probably want to have those as well.
 ```bash
 case "`hostname`" in
@@ -36,11 +36,11 @@ esac
 * Log into Lido head *lidong1.itmc.tu-dortmund.de* per SSH.
 * Install BatchJobs and BatchExperiments from CRAN.
 * Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
-* Read and understand the documentation header of `/home/groups/stattmpl/lido.tmpl`, to understand what job resources are available and how they work: `less /home/groups/stattmpl/lido.tmpl`
+* Read and understand the documentation header of `/home/groups/stattmpl/batchjobs_lido.tmpl`, to understand what job resources are available and how they work: `less /home/groups/stattmpl/batchjobs_lido.tmpl`
 * Read the [configuration documentation](Configuration). Then create a valid config file in your home directory, so at `~/.BatchJobs.R`. Here is a template:
 
 ```{splus}
-cluster.functions = makeClusterFunctionsTorque("/home/groups/stattmpl/lido.tmpl")
+cluster.functions = makeClusterFunctionsTorque("/home/groups/stattmpl/batchjobs_lido.tmpl")
 mail.start = "first+last"
 mail.done = "first+last"
 mail.error = "all"
@@ -65,7 +65,7 @@ debug = FALSE
 
   You should probably upgrade the R version in the default resources when LIDO installs new R versions and it should probably correspond to the R version you use on the master node.
 
-* DO NOT change the first line in the config template above and DO NOT COPY the `lido.tmpl` to your local home dir or create your own. It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting nice updates from Bernd.
+* DO NOT change the first line in the config template above and DO NOT COPY the `batchjobs_lido.tmpl` to your local home dir or create your own. It is very likely that you do not understand enough details of the system to do this properly. Copying it will prevent you from getting nice updates from Bernd and Michel.
 * Run a simple batchMap example. For the first try you should probably set `debug = TRUE` in the config, so you can better understand errors. If everything works, set debug back to `FALSE`.
 * On the bash console, this stuff is useful:
       * `qstat` will display all jobs
@@ -82,7 +82,7 @@ If you ever need to update the Rmpi package, you should do this:
  module add openmpi/ge/gcc4.8.x/64/1.6.4
  R CMD INSTALL Rmpi_0.6-5.tar.gz --configure-args=--with-mpi=/sysdata/shared/sfw/openmpi/gcc4.8.x/64/1.6.4
 ```
-Of course you need to adjust the names / paths in the last command. Look up the mpi module name in lido.tmpl.
+Of course you need to adjust the names / paths in the last command. Look up the mpi module name in `batchjobs_lido.tmpl`.
 
 
 # How to use BatchJobs with our SLURM cluster
