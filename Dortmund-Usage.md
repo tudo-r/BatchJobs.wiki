@@ -36,7 +36,7 @@ esac
 * Log into Lido head *lidong1.itmc.tu-dortmund.de* per SSH.
 * Install BatchJobs and BatchExperiments from CRAN.
 * Understand what queues exist on LIDO, what resources exist and so on by [reading this wiki page](http://lidong.itmc.tu-dortmund.de/ldw/index.php/Howto#The_Batch_System_.26_the_Queues).
-* Read and understand the documentation header of /home/groups/stattmpl/lido.tmpl, to understand what job resources are available and how they work: `less /home/groups/stattmpl/lido.tmpl`
+* Read and understand the documentation header of `/home/groups/stattmpl/lido.tmpl`, to understand what job resources are available and how they work: `less /home/groups/stattmpl/lido.tmpl`
 * Read the [configuration documentation](Configuration). Then create a valid config file in your home directory, so at `~/.BatchJobs.R`. Here is a template:
 
 ```{splus}
