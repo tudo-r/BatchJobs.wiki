@@ -19,11 +19,11 @@ We implemented cluster functions for different batch systems that run on your sy
     * Exemplary [template files](../blob/master/examples/cfTorque/)
   * Sun Grid Engine
     * Constructor: [makeClusterFunctionsSGE](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctionsSGE.html)
-    * Implementation: [clusterFunctionsTorque](../blob/master/R/clusterFunctionsSGE.R)
+    * Implementation: [clusterFunctionsSGE](../blob/master/R/clusterFunctionsSGE.R)
     * Exemplary [template files](../blob/master/examples/cfSGE/)
   * Load Sharing Facility (LSF)
     * Constructor: [makeClusterFunctionsLSF](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctionsLSF.html)
-    * Implementation: [clusterFunctionsTorque](../blob/master/R/clusterFunctionsLSF.R)
+    * Implementation: [clusterFunctionsLSF](../blob/master/R/clusterFunctionsLSF.R)
     * Exemplary [template files](../blob/master/examples/cfLSF/)
   * SLURM
     * Constructor: [makeClusterFunctionsSLURM](http://www.rdocumentation.org/packages/BatchJobs/functions/makeClusterFunctionsLSF.html)
